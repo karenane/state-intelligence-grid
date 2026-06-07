@@ -6,7 +6,8 @@ import {
   Sun, Moon, Search,
 } from "lucide-react";
 
-const NAV = [
+type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; highlight?: boolean };
+const NAV: NavItem[] = [
   { to: "/", label: "Overview", icon: LayoutDashboard },
   { to: "/map", label: "LGA Map & Zones", icon: Map },
   { to: "/reports", label: "Citizen Reports", icon: Newspaper },
@@ -15,7 +16,7 @@ const NAV = [
   { to: "/projects", label: "Projects & Accountability", icon: ClipboardCheck },
   { to: "/demographics", label: "Demographics", icon: Users },
   { to: "/settings", label: "Settings", icon: Settings },
-] as const;
+];
 
 export function Shell({ children }: { children?: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
