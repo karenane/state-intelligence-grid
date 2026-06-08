@@ -41,9 +41,9 @@
   --color-status-yellow: var(--status-yellow);
   --color-status-red: var(--status-red);
 
-  --font-display: "Cormorant Garamond", serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "National 2", "National", "Aktiv Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "National 2", "National", "Aktiv Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "National 2 Mono", "National Mono", ui-monospace, "JetBrains Mono", monospace;
 }
 
 /* Dark (default) — mission-critical command center */
