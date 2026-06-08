@@ -98,24 +98,11 @@ export function Shell({ children }: { children?: ReactNode }) {
               </div>
             </div>
 
-            {collapsed ? (
-              <button
-                aria-label="Search"
-                className="size-9 rounded-md border border-border grid place-items-center hover:bg-card text-muted-foreground"
-              >
-                <Search className="size-4" />
-              </button>
-            ) : (
-              <div className="flex-1 max-w-md hidden md:flex items-center gap-2 px-3 py-2 rounded-md bg-card border border-border">
-                <Search className="size-4 text-muted-foreground shrink-0" />
-                <input
-                  type="text"
-                  placeholder="Search"
-                  className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-                />
-                <span className="text-[10px] px-1.5 py-0.5 rounded border border-border text-muted-foreground shrink-0">⌘K</span>
-              </div>
-            )}
+            <div className="flex-1 max-w-md hidden md:flex items-center gap-2 px-3 py-2 rounded-md bg-card border border-border text-sm text-muted-foreground">
+              <Search className="size-4" />
+              <span>Search LGAs, reports, projects…</span>
+              <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded border border-border">⌘K</span>
+            </div>
 
             <div className="ml-auto flex items-center gap-4">
               <span className="hidden lg:block text-xs text-muted-foreground">{today}</span>
