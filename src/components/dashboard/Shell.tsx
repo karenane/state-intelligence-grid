@@ -105,23 +105,24 @@ export function Shell({ children }: { children?: ReactNode }) {
             </div>
 
 
-            <div className="ml-auto flex items-center gap-4">
-              <span className="hidden lg:block text-xs text-muted-foreground">{today}</span>
-              <button onClick={() => setTheme(t => t === "dark" ? "light" : "dark")} className="size-9 rounded-md border border-border grid place-items-center hover:bg-card">
+            <div className="ml-auto flex items-center gap-3 sm:gap-4 shrink-0">
+              <span className="hidden 2xl:block text-xs text-muted-foreground whitespace-nowrap">{today}</span>
+              <button onClick={() => setTheme(t => t === "dark" ? "light" : "dark")} className="size-9 rounded-md border border-border grid place-items-center hover:bg-card shrink-0">
                 {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
               </button>
-              <button className="size-9 rounded-md border border-border grid place-items-center hover:bg-card relative">
+              <button className="size-9 rounded-md border border-border grid place-items-center hover:bg-card relative shrink-0">
                 <Bell className="size-4" />
                 <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-status-red" />
               </button>
-              <div className="flex items-center gap-3 pl-4 border-l border-border">
-                <div className="text-right leading-tight hidden sm:block">
-                  <div className="text-sm font-medium">Hon. Adaeze Okocha</div>
-                  <div className="text-[11px] text-muted-foreground">Commissioner, Special Duties</div>
+              <div className="flex items-center gap-3 pl-3 sm:pl-4 border-l border-border">
+                <div className="text-right leading-tight hidden lg:block">
+                  <div className="text-sm font-medium whitespace-nowrap">Hon. Adaeze Okocha</div>
+                  <div className="text-[11px] text-muted-foreground whitespace-nowrap">Commissioner, Special Duties</div>
                 </div>
-                <div className="size-9 rounded-full bg-gradient-to-br from-gold to-gold-bright text-forest-dark grid place-items-center font-semibold text-sm">AO</div>
+                <div className="size-9 rounded-full bg-gradient-to-br from-gold to-gold-bright text-forest-dark grid place-items-center font-semibold text-sm shrink-0">AO</div>
               </div>
             </div>
+
           </header>
 
           <main className="flex-1 p-6 lg:p-8 overflow-x-hidden">
