@@ -87,53 +87,42 @@ export function Shell({ children }: { children?: ReactNode }) {
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Top bar */}
           <header className="h-16 border-b border-border bg-background/70 backdrop-blur sticky top-0 z-20 flex items-center px-6 gap-4">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Viewing as</div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border border-border text-sm">
+            <div className="flex items-center gap-3 min-w-0 shrink-0">
+              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground whitespace-nowrap hidden sm:block">Viewing as</div>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border border-border text-sm whitespace-nowrap">
                 <span className="size-1.5 rounded-full bg-status-green" />
                 <span className="font-medium">Delta State</span>
                 <span className="text-muted-foreground">|</span>
-                <span className="text-muted-foreground">Executive Overview</span>
+                <span className="text-muted-foreground hidden md:inline">Executive Overview</span>
                 <ChevronRight className="size-3.5 text-muted-foreground rotate-90" />
               </div>
             </div>
 
-            {collapsed ? (
-              <button
-                aria-label="Search"
-                className="size-9 rounded-md border border-border grid place-items-center hover:bg-card text-muted-foreground"
-              >
-                <Search className="size-4" />
-              </button>
-            ) : (
-              <div className="flex-1 max-w-md hidden md:flex items-center gap-2 px-3 py-2 rounded-md bg-card border border-border">
-                <Search className="size-4 text-muted-foreground shrink-0" />
-                <input
-                  type="text"
-                  placeholder="Search"
-                  className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-                />
-                <span className="text-[10px] px-1.5 py-0.5 rounded border border-border text-muted-foreground shrink-0">⌘K</span>
-              </div>
-            )}
+            <div className="flex-1 max-w-md hidden xl:flex items-center gap-2 px-3 py-2 rounded-md bg-card border border-border text-sm text-muted-foreground whitespace-nowrap overflow-hidden">
+              <Search className="size-4 shrink-0" />
+              <span className="truncate">Search LGAs, reports, projects…</span>
+              <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded border border-border shrink-0">⌘K</span>
+            </div>
 
-            <div className="ml-auto flex items-center gap-4">
-              <span className="hidden lg:block text-xs text-muted-foreground">{today}</span>
-              <button onClick={() => setTheme(t => t === "dark" ? "light" : "dark")} className="size-9 rounded-md border border-border grid place-items-center hover:bg-card">
+
+            <div className="ml-auto flex items-center gap-3 sm:gap-4 shrink-0">
+              <span className="hidden 2xl:block text-xs text-muted-foreground whitespace-nowrap">{today}</span>
+              <button onClick={() => setTheme(t => t === "dark" ? "light" : "dark")} className="size-9 rounded-md border border-border grid place-items-center hover:bg-card shrink-0">
                 {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
               </button>
-              <button className="size-9 rounded-md border border-border grid place-items-center hover:bg-card relative">
+              <button className="size-9 rounded-md border border-border grid place-items-center hover:bg-card relative shrink-0">
                 <Bell className="size-4" />
                 <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-status-red" />
               </button>
-              <div className="flex items-center gap-3 pl-4 border-l border-border">
-                <div className="text-right leading-tight hidden sm:block">
-                  <div className="text-sm font-medium">Hon. Adaeze Okocha</div>
-                  <div className="text-[11px] text-muted-foreground">Commissioner, Special Duties</div>
+              <div className="flex items-center gap-3 pl-3 sm:pl-4 border-l border-border">
+                <div className="text-right leading-tight hidden lg:block">
+                  <div className="text-sm font-medium whitespace-nowrap">Hon. Adaeze Okocha</div>
+                  <div className="text-[11px] text-muted-foreground whitespace-nowrap">Commissioner, Special Duties</div>
                 </div>
-                <div className="size-9 rounded-full bg-gradient-to-br from-gold to-gold-bright text-forest-dark grid place-items-center font-semibold text-sm">AO</div>
+                <div className="size-9 rounded-full bg-gradient-to-br from-gold to-gold-bright text-forest-dark grid place-items-center font-semibold text-sm shrink-0">AO</div>
               </div>
             </div>
+
           </header>
 
           <main className="flex-1 p-6 lg:p-8 overflow-x-hidden">
