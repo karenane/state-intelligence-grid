@@ -87,22 +87,23 @@ export function Shell({ children }: { children?: ReactNode }) {
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Top bar */}
           <header className="h-16 border-b border-border bg-background/70 backdrop-blur sticky top-0 z-20 flex items-center px-6 gap-4">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Viewing as</div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border border-border text-sm">
+            <div className="flex items-center gap-3 min-w-0 shrink-0">
+              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground whitespace-nowrap hidden sm:block">Viewing as</div>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-card border border-border text-sm whitespace-nowrap">
                 <span className="size-1.5 rounded-full bg-status-green" />
                 <span className="font-medium">Delta State</span>
                 <span className="text-muted-foreground">|</span>
-                <span className="text-muted-foreground">Executive Overview</span>
+                <span className="text-muted-foreground hidden md:inline">Executive Overview</span>
                 <ChevronRight className="size-3.5 text-muted-foreground rotate-90" />
               </div>
             </div>
 
-            <div className="flex-1 max-w-md hidden md:flex items-center gap-2 px-3 py-2 rounded-md bg-card border border-border text-sm text-muted-foreground">
-              <Search className="size-4" />
-              <span>Search LGAs, reports, projects…</span>
-              <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded border border-border">⌘K</span>
+            <div className="flex-1 max-w-md hidden xl:flex items-center gap-2 px-3 py-2 rounded-md bg-card border border-border text-sm text-muted-foreground whitespace-nowrap overflow-hidden">
+              <Search className="size-4 shrink-0" />
+              <span className="truncate">Search LGAs, reports, projects…</span>
+              <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded border border-border shrink-0">⌘K</span>
             </div>
+
 
             <div className="ml-auto flex items-center gap-4">
               <span className="hidden lg:block text-xs text-muted-foreground">{today}</span>
