@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Shell, SectionTitle } from "@/components/dashboard/Shell";
+import { SectionTitle } from "@/components/dashboard/Shell";
 import { REPORTS, relativeTime } from "@/lib/mock-data";
 import { ChevronUp, Filter } from "lucide-react";
 
@@ -24,7 +24,7 @@ function ReportsPage() {
   const filtered = REPORTS.filter(r => (cat === "all" || r.category === cat) && (status === "all" || r.status === status));
 
   return (
-    <Shell>
+    <div>
       <SectionTitle eyebrow="Network feed" title="Citizen Reports" action={
         <div className="text-xs text-muted-foreground">{filtered.length} of {REPORTS.length}</div>
       } />
@@ -75,7 +75,7 @@ function ReportsPage() {
           ))}
         </div>
       </div>
-    </Shell>
+    </div>
   );
 }
 

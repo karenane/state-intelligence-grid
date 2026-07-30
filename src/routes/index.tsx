@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shell, SectionTitle } from "@/components/dashboard/Shell";
+import { SectionTitle } from "@/components/dashboard/Shell";
 import { DeltaMap } from "@/components/dashboard/DeltaMap";
 import { ReportFeed } from "@/components/dashboard/ReportFeed";
 import { KPI, WEEKLY_TREND, LGAS } from "@/lib/mock-data";
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
 
 function Overview() {
   return (
-    <Shell>
+    <>
       <div className="mb-6">
         <div className="text-[10px] uppercase tracking-[0.2em] text-gold mb-1">Executive Overview</div>
         <h1 className="font-display text-3xl tracking-tight">Good morning, Commissioner.</h1>
@@ -61,7 +61,7 @@ function Overview() {
           </ol>
         </div>
       </div>
-    </Shell>
+    </>
   );
 }
 

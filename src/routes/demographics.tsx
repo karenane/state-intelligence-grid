@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shell, SectionTitle } from "@/components/dashboard/Shell";
+import { SectionTitle } from "@/components/dashboard/Shell";
 import { DEMOGRAPHICS } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/demographics")({
@@ -12,7 +12,7 @@ function DemoPage() {
   const totalGender = DEMOGRAPHICS.byGender.reduce((s, x) => s + x.value, 0);
 
   return (
-    <Shell>
+    <div>
       <SectionTitle eyebrow="Citizen network" title="Demographics & Participation" />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
@@ -66,6 +66,6 @@ function DemoPage() {
           ))}
         </div>
       </div>
-    </Shell>
+    </div>
   );
 }

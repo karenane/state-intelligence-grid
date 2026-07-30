@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shell, SectionTitle } from "@/components/dashboard/Shell";
+import { SectionTitle } from "@/components/dashboard/Shell";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({ meta: [{ title: "Settings · Tarié" }] }),
@@ -8,7 +8,7 @@ export const Route = createFileRoute("/settings")({
 
 function SettingsPage() {
   return (
-    <Shell>
+    <div>
       <SectionTitle eyebrow="System" title="Settings" />
       <div className="max-w-2xl space-y-4">
         <Card title="Role & access">
@@ -27,7 +27,7 @@ function SettingsPage() {
           <Field label="Data residency" value="NG · Lagos region" />
         </Card>
       </div>
-    </Shell>
+    </div>
   );
 }
 

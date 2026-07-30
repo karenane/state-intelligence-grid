@@ -18,9 +18,8 @@ const NAV: NavItem[] = [
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
-export function Shell({ children }: { children?: ReactNode }) {
+export function Shell({ children, theme, setTheme }: { children?: ReactNode; theme: "dark" | "light"; setTheme: (t: "dark" | "light") => void }) {
   const [collapsed, setCollapsed] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const pathname = useRouterState({ select: s => s.location.pathname });
 
   const today = new Date().toLocaleDateString("en-NG", {
@@ -107,7 +106,7 @@ export function Shell({ children }: { children?: ReactNode }) {
 
             <div className="ml-auto flex items-center gap-3 sm:gap-4 shrink-0">
               <span className="hidden 2xl:block text-xs text-muted-foreground whitespace-nowrap">{today}</span>
-              <button onClick={() => setTheme(t => t === "dark" ? "light" : "dark")} className="size-9 rounded-md border border-border grid place-items-center hover:bg-card shrink-0">
+              <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="size-9 rounded-md border border-border grid place-items-center hover:bg-card shrink-0">
                 {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
               </button>
               <button className="size-9 rounded-md border border-border grid place-items-center hover:bg-card relative shrink-0">

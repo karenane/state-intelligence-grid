@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Shell } from "@/components/dashboard/Shell";
 import { DeltaMap } from "@/components/dashboard/DeltaMap";
 import { LGAS } from "@/lib/mock-data";
 import { Send, Sparkles, TrendingUp, AlertOctagon } from "lucide-react";
@@ -78,7 +77,7 @@ function IntelligencePage() {
   const focusLga = lastAi?.lgaId ?? null;
 
   return (
-    <Shell>
+    <>
       <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-4 h-[calc(100vh-9rem)]">
         {/* Chat */}
         <div className="rounded-lg border border-border bg-card flex flex-col overflow-hidden">
@@ -170,6 +169,6 @@ function IntelligencePage() {
           </div>
         </div>
       </div>
-    </Shell>
+    </>
   );
 }

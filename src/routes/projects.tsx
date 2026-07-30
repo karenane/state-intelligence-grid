@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shell, SectionTitle } from "@/components/dashboard/Shell";
+import { SectionTitle } from "@/components/dashboard/Shell";
 import { PROJECTS } from "@/lib/mock-data";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 
@@ -16,7 +16,7 @@ function formatBudget(n: number) {
 
 function ProjectsPage() {
   return (
-    <Shell>
+    <div>
       <SectionTitle eyebrow="Accountability" title="Projects & Discrepancy Tracker" />
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {PROJECTS.map(p => (
@@ -46,7 +46,7 @@ function ProjectsPage() {
           </div>
         ))}
       </div>
-    </Shell>
+    </div>
   );
 }
 

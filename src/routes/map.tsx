@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Shell, SectionTitle } from "@/components/dashboard/Shell";
+import { SectionTitle } from "@/components/dashboard/Shell";
 import { DeltaMap, ZoneBadge } from "@/components/dashboard/DeltaMap";
 import { LGAS, type LGA } from "@/lib/mock-data";
 import { X } from "lucide-react";
@@ -15,7 +15,7 @@ function MapPage() {
   const [statusFilter, setStatusFilter] = useState<"all" | LGA["status"]>("all");
 
   return (
-    <Shell>
+    <>
       <SectionTitle eyebrow="Geo intelligence" title="LGA Map & Zones" />
 
       <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-4">
@@ -95,7 +95,7 @@ function MapPage() {
           </div>
         </div>
       )}
-    </Shell>
+    </>
   );
 }
 

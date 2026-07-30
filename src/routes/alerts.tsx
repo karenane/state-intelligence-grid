@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shell, SectionTitle } from "@/components/dashboard/Shell";
+import { SectionTitle } from "@/components/dashboard/Shell";
 import { REPORTS, relativeTime } from "@/lib/mock-data";
 import { AlertTriangle, Siren, Users, Clock } from "lucide-react";
 
@@ -21,7 +21,7 @@ function AlertsPage() {
     }));
 
   return (
-    <Shell>
+    <div>
       <SectionTitle eyebrow="High priority" title="Alerts & Escalations" action={
         <div className="text-xs text-status-red inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-status-red animate-pulse" />{alerts.length} active</div>
       } />
@@ -66,7 +66,7 @@ function AlertsPage() {
           </div>
         ))}
       </div>
-    </Shell>
+    </div>
   );
 }
 
